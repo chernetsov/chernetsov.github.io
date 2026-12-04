@@ -1,20 +1,20 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Michroma } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Figtree, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider, themeInitScript } from "@/app/contexts/ThemeContext";
-import { SiteNav } from "@/app/components/SiteNav";
+import { SiteHeader } from "@/app/components/site/SiteHeader";
+import { SiteFooter } from "@/app/components/site/SiteFooter";
 
-const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
-const michroma = Michroma({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-michroma",
-});
 
 export const metadata: Metadata = {
   title: "Misha Chernetsov",
   description: "Personal website and CV",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#a3a3a3",
 };
 
 export default function RootLayout({
@@ -26,7 +26,8 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${michroma.variable}`}
+      data-theme="graphite"
+      className={`${figtree.variable} ${geistMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
@@ -40,10 +41,9 @@ export default function RootLayout({
       </head>
       <body className="relative min-h-screen overflow-x-hidden">
         <ThemeProvider>
-          <SiteNav />
-          <main className="site-main relative z-10 mx-auto max-w-3xl px-5 pb-32 pt-28 sm:px-8">
-            {children}
-          </main>
+          <SiteHeader />
+          <main className="site-main mx-auto max-w-[1180px] px-4 pb-24 pt-10 sm:px-8 sm:pt-14">{children}</main>
+          <SiteFooter />
         </ThemeProvider>
       </body>
     </html>
