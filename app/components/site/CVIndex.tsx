@@ -6,17 +6,22 @@ import { experience, profile } from '@/lib/cv';
 import { CareerTree } from './CareerTree';
 
 export function CVIndex() {
-  const [active, setActive] = useState<string | null>(experience[0].id);
+  const [active, setActive] = useState<string>(experience[0].id);
 
   useEffect(() => {
     let frame = 0;
     const update = () => {
       frame = 0;
-      const line = window.innerHeight * 0.4;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const edu = document.getElementById('education');
+      if (atBottom || (edu && edu.getBoundingClientRect().top <= 140)) {
+        setActive('education');
+        return;
+      }
       let current = experience[0].id;
       for (const r of experience) {
         const el = document.getElementById(r.id);
-        if (el && el.getBoundingClientRect().top <= line) current = r.id;
+        if (el && el.getBoundingClientRect().top <= 140) current = r.id;
       }
       setActive(current);
     };
@@ -42,7 +47,7 @@ export function CVIndex() {
       <div className="subpanel p-1.5">
         <CareerTree hrefFor={(r) => `#${r.id}`} selectedId={active} />
         <hr className="groove mx-2 my-1.5" />
-        <a href="#education" className="tree-row">
+        <a href="#education" className="tree-row" data-selected={active === 'education' || undefined}>
           <Icon name="cap" size={17} className="shrink-0 text-[var(--faint)]" />
           <span className="flex-1">Education</span>
         </a>

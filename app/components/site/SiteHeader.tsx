@@ -122,7 +122,7 @@ export function SiteHeader() {
 
       <div id="site-menu" className="menu-sheet absolute inset-x-3 top-full mt-2 sm:inset-x-5 lg:hidden" data-open={open} inert={!open}>
         <div className="navbar mx-auto max-w-[1180px] p-2.5">
-          <nav aria-label="Primary" className="flex flex-col gap-1">
+          <nav aria-label="Menu" className="flex flex-col gap-1">
             {navLinks.map((l) => (
               <Link key={l.id} href={l.href} className="nav-link" data-active={activeId === l.id} onClick={() => setOpen(false)}>
                 <Icon name={l.icon} size={18} className="opacity-90" />
