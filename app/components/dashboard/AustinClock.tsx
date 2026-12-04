@@ -33,38 +33,45 @@ export function AustinClock() {
   const secDeg = p ? p.s * 6 : 0;
 
   return (
-    <div className="card flex h-full items-center gap-5 p-5">
-      <svg viewBox="0 0 120 120" className="h-[104px] w-[104px] shrink-0" aria-hidden>
-        <circle cx="60" cy="60" r="50" className="fill-none stroke-[var(--line)]" strokeWidth="0.6" strokeDasharray="0.6 2.2" />
-        {Array.from({ length: 12 }, (_, i) => (
-          <line
-            key={i}
-            x1="60"
-            y1={i % 3 === 0 ? 8 : 10}
-            x2="60"
-            y2="15"
-            transform={`rotate(${i * 30} 60 60)`}
-            className="stroke-[var(--fg)]"
-            strokeWidth={i % 3 === 0 ? 1.4 : 1}
-            strokeLinecap="round"
-            opacity={i % 3 === 0 ? 0.8 : 0.45}
-          />
-        ))}
-        {p && (
-          <>
-            <path d="M60 60 L58.6 36 L60 22 L61.4 36 Z" transform={`rotate(${hourDeg} 60 60)`} className="fill-none stroke-[var(--fg)]" strokeWidth="1.2" strokeLinejoin="round" />
-            <path d="M60 60 L58.9 30 L60 14 L61.1 30 Z" transform={`rotate(${minDeg} 60 60)`} className="fill-none stroke-[var(--fg)]" strokeWidth="1.2" strokeLinejoin="round" />
-            <line x1="60" y1="66" x2="60" y2="16" transform={`rotate(${secDeg} 60 60)`} className="stroke-[var(--faint)]" strokeWidth="0.6" />
-          </>
-        )}
-        <circle cx="60" cy="60" r="3.2" className="fill-[var(--fg)]" />
-      </svg>
+    <div className="flex items-center gap-5">
+      <div className="clock-face h-[84px] w-[84px] shrink-0">
+        <svg viewBox="0 0 120 120" className="h-full w-full" aria-hidden>
+          <defs>
+            <filter id="hand-shadow" x="-50%" y="-50%" width="200%" height="200%">
+              <feDropShadow dx="0" dy="1.5" stdDeviation="1.2" floodOpacity="0.3" />
+            </filter>
+          </defs>
+          {Array.from({ length: 60 }, (_, i) => (
+            <line
+              key={i}
+              x1="60"
+              y1={i % 5 === 0 ? 9 : 11}
+              x2="60"
+              y2={i % 15 === 0 ? 18 : 14}
+              transform={`rotate(${i * 6} 60 60)`}
+              className="stroke-[var(--fg)]"
+              strokeWidth={i % 5 === 0 ? 1.6 : 0.6}
+              strokeLinecap="round"
+              opacity={i % 5 === 0 ? 0.75 : 0.3}
+            />
+          ))}
+          {p && (
+            <g filter="url(#hand-shadow)">
+              <path d="M60 64 L57.6 40 L60 28 L62.4 40 Z" transform={`rotate(${hourDeg} 60 60)`} className="fill-[var(--fg-num)]" />
+              <path d="M60 64 L58.4 34 L60 17 L61.6 34 Z" transform={`rotate(${minDeg} 60 60)`} className="fill-[var(--fg-num)]" />
+              <line x1="60" y1="70" x2="60" y2="16" transform={`rotate(${secDeg} 60 60)`} stroke="var(--green-dot)" strokeWidth="1" />
+            </g>
+          )}
+          <circle cx="60" cy="60" r="3.6" className="fill-[var(--fg-num)]" />
+          <circle cx="60" cy="60" r="1.4" fill="var(--green-dot)" />
+        </svg>
+      </div>
       <div className="min-w-0">
-        <p className="text-[13px] text-[var(--faint)]">Local time · Austin, TX</p>
-        <p className="mt-1 text-[28px] font-light leading-none tracking-tight text-[var(--fg)]" suppressHydrationWarning>
+        <p className="eyebrow">Local time · Austin, TX</p>
+        <p className="stat-num mt-1.5 text-[32px]" suppressHydrationWarning>
           {p ? p.time : '—'}
         </p>
-        <p className="mt-2 text-[14px] text-[var(--muted)]">{p ? p.date : '\u00a0'}</p>
+        <p className="mt-1.5 text-[14px] text-[var(--muted)]">{p ? p.date : '\u00a0'}</p>
       </div>
     </div>
   );

@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Figtree, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider, themeInitScript } from "@/app/contexts/ThemeContext";
-import { AppShell } from "@/app/components/shell/AppShell";
+import { SiteHeader } from "@/app/components/site/SiteHeader";
+import { SiteFooter } from "@/app/components/site/SiteFooter";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
@@ -40,7 +41,9 @@ export default function RootLayout({
       </head>
       <body className="relative min-h-screen overflow-x-hidden">
         <ThemeProvider>
-          <AppShell>{children}</AppShell>
+          <SiteHeader />
+          <main className="site-main mx-auto max-w-[1180px] px-4 pb-24 pt-10 sm:px-8 sm:pt-14">{children}</main>
+          <SiteFooter />
         </ThemeProvider>
       </body>
     </html>
