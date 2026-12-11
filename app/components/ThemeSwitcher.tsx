@@ -26,10 +26,10 @@ export const ThemeSwitcher = () => {
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       title={titleText}
       aria-label={titleText}
-      className="group relative grid h-8 w-8 place-items-center rounded-[3px] text-muted transition-colors hover:bg-surface-hover hover:text-fg"
+      className="group -mx-2 grid size-10 cursor-pointer place-items-center rounded-full transition-colors hover:bg-surface [&_svg]:size-5"
     >
-      <span className="transition-transform duration-500 group-hover:rotate-45">
-        {isDark ? <MoonIcon /> : <SunIcon />}
+      <span className="motion-safe:transition-transform group-hover:rotate-12">
+        {isDark ? <SunIcon /> : <MoonIcon />}
       </span>
     </button>
   );

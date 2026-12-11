@@ -1,9 +1,7 @@
-import { ReactNode } from 'react';
-
 type Entry = {
   title: string;
   meta: string;
-  body: ReactNode[];
+  body: string[];
 };
 
 const experience: Entry[] = [
@@ -75,82 +73,58 @@ const experience: Entry[] = [
   },
 ];
 
-function CVEntry({ entry, current = false }: { entry: Entry; current?: boolean }) {
+function CVEntry({ entry }: { entry: Entry }) {
   return (
-    <div className="cv-item group relative mb-4 sm:ml-6">
-      <span
-        className={`cv-dot absolute -left-[1.75rem] top-[1.65rem] hidden h-[8px] w-[8px] rotate-45 outline-4 outline-[var(--bg)] sm:block ${
-          current ? 'pulse-dot bg-amber' : 'bg-faint transition-colors group-hover:bg-accent-2'
-        }`}
-      />
-      <div className="cv-entry cut cut-hover p-5">
-        <h3 className="text-lg font-semibold tracking-tight text-fg">{entry.title}</h3>
-        <p className="mt-0.5 font-mono text-xs text-faint">{entry.meta}</p>
-        {entry.body.map((paragraph, i) => (
-          <p key={i} className={`${i === 0 ? 'mt-3' : 'mt-1.5'} leading-relaxed text-muted`}>{paragraph}</p>
-        ))}
-      </div>
-    </div>
+    <article className="cv-entry border-t border-line py-7">
+      <h3 className="text-xl font-medium tracking-tight">{entry.title}</h3>
+      <p className="mt-1 font-mono text-xs text-faint">{entry.meta}</p>
+      {entry.body.map((paragraph) => (
+        <p key={paragraph} className="mt-3 leading-relaxed text-muted">{paragraph}</p>
+      ))}
+    </article>
   );
 }
 
+export const metadata = { title: 'CV — Misha Chernetsov' };
+
 export default function CVPage() {
   return (
-    <div className="cv-page text-fg">
-      <header className="cv-header mb-14 text-center">
-        <h1 className="font-display text-steel text-2xl uppercase leading-tight tracking-[0.08em] sm:text-[2rem]">
-          Misha (Mikhail) Chernetsov
+    <div className="cv-page">
+      <header className="mb-14">
+        <h1 className="text-4xl font-medium tracking-[-0.055em] sm:text-5xl">
+          Misha (Mikhail) Chernetsov<span className="text-accent">.</span>
         </h1>
-        <p className="mt-3 text-muted">
-          chernetsov@gmail.com &bull; 2064848910 &bull; Austin, TX &bull;{' '}
-          <a href="https://www.linkedin.com/in/mchernetsov/" className="link-sweep text-fg">
-            linkedin.com/in/mchernetsov
-          </a>
+        <p className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
+          <a href="mailto:chernetsov@gmail.com">chernetsov@gmail.com</a>
+          <a href="tel:+12064848910">206-484-8910</a>
+          <span>Austin, TX</span>
+          <a href="https://www.linkedin.com/in/mchernetsov/">linkedin.com/in/mchernetsov</a>
+        </p>
+        <p className="mt-7 text-lg leading-relaxed tracking-tight text-muted sm:text-xl">
+          I love cracking hard engineering problems, creating great products, and exploring new paradigms.
+          I’m currently focused on agentic AI, with a background in data, developer platforms, and distributed systems.
         </p>
         <a
           href="/Misha Chernetsov, CV.pdf"
           download
-          className="cv-download chamfer group mt-6 inline-flex items-center gap-2 bg-fg px-5 py-2 font-mono text-xs uppercase tracking-[0.15em] text-[var(--bg)] transition-opacity hover:opacity-85 [--cut:8px]"
+          className="cv-download pill mt-6"
         >
-          Download PDF
-          <span className="transition-transform group-hover:translate-y-0.5">↓</span>
+          Download PDF <span aria-hidden="true">↓</span>
         </a>
       </header>
 
-      <section className="mb-14">
-        <p className="text-lg leading-relaxed text-muted sm:text-xl sm:leading-relaxed">
-          Love cracking hard engineering problems, creating great products, and exploring new paradigms.
-          Currently consumed by agentic AI 🤖, but with a background in data, developer platforms, and distributed systems.
-        </p>
-      </section>
-
-      <section className="mb-14">
-        <h2 className="mb-6 flex items-center gap-4 text-fg">
-          <span className="font-mono text-[11px] tracking-[0.2em] text-faint">01 /</span>
-          <span className="font-display text-base uppercase tracking-[0.2em]">Experience</span>
-          <span className="h-px flex-1 bg-line print:hidden" />
-        </h2>
-        <div className="relative">
-          <span className="absolute bottom-6 left-0 top-6 hidden w-px bg-gradient-to-b from-amber via-line-strong to-transparent sm:block print:hidden" />
-          {experience.map((entry, i) => (
-            <CVEntry key={entry.title} entry={entry} current={i === 0} />
-          ))}
-        </div>
+      <section className="mb-10">
+        <h2 className="mb-6 print:mb-2">Experience</h2>
+        {experience.map(entry => <CVEntry key={entry.title} entry={entry} />)}
       </section>
 
       <section>
-        <h2 className="mb-6 flex items-center gap-4 text-fg">
-          <span className="font-mono text-[11px] tracking-[0.2em] text-faint">02 /</span>
-          <span className="font-display text-base uppercase tracking-[0.2em]">Education</span>
-          <span className="h-px flex-1 bg-line print:hidden" />
-        </h2>
-        <div className="cv-entry cut p-5">
-          <h3 className="text-lg font-semibold tracking-tight text-fg">
-            Moscow Institute of Physics and Technology (State University) (MIPT) / Master and Bachelor, applied physics and mathematics
-          </h3>
-          <p className="mt-0.5 font-mono text-xs text-faint">2002 - 2008</p>
-          <p className="mt-3 leading-relaxed text-muted">Top 2 Russian technical school</p>
-        </div>
+        <h2 className="mb-6 print:mb-2">Education</h2>
+        <CVEntry entry={{
+          title: "Moscow Institute of Physics and Technology (State University) (MIPT) / Master and Bachelor, applied physics and mathematics",
+          meta: "2002 - 2008",
+          body: ["Top 2 Russian technical school"],
+        }} />
       </section>
     </div>
   );
